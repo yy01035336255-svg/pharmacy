@@ -247,3 +247,12 @@ ul.plain li{margin-bottom:6px;font-size:.87rem}
   .bar-row{grid-template-columns:110px 1fr 70px}
   table{font-size:.84rem}
 }
+
+/* file input */
+.file-input{
+  width:100%;padding:9px 11px;border:1px dashed #b9d3ce;border-radius:10px;background:#fbfdfd;font-size:.85rem;
+}
+.file-input::file-selector-button{
+  font-family:inherit;font-size:.82rem;font-weight:600;color:#0b5f59;background:#e6f4f1;
+  border:1px solid #b9dcd6;border-radius:8px;padding:6px 12px;margin-inline-end:10px;cursor:pointer;
+}

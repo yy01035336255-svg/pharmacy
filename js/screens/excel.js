@@ -73,7 +73,7 @@
     var rows = itemsToRows();
     if (!rows.length) { UI.toast('لا توجد أصناف لتصديرها', 'err'); return; }
     XLSX.writeFile(sheet(rows, 'الأصناف'), 'pharmacy-items-' + DB.todayISO() + '.xlsx');
-    UI.toast('تم تصدير ' + rows.length + ' صنف إلى إكسل');
+    UI.toast('تم تصدير عدد ' + rows.length + ' من الأصناف إلى إكسل');
   }
 
   function exportSales() {
@@ -188,7 +188,7 @@
       '<div class="note" style="margin-top:14px;margin-bottom:0">الأعمدة: الصنف، الباركود، التصنيف، المادة الفعالة، الوحدة، سعر الشراء، سعر البيع، الكمية، الحد الأدنى، تاريخ الانتهاء، المورد.</div>' +
       '</div>' +
       '<div class="card"><h3>استيراد أصناف</h3>' +
-      '<div class="field"><label>ملف إكسل أو CSV</label><input type="file" id="file" accept=".xlsx,.xls,.csv"></div>' +
+      '<div class="field"><label>ملف إكسل أو CSV</label>' + '<input type="file" id="file" class="file-input" accept=".xlsx,.xls,.csv">' + '<span class="hint" id="fileName">لم يتم اختيار ملف بعد</span></div>' +
       '<div class="field"><label>عند وجود صنف بنفس الباركود أو الاسم</label>' +
       '<select id="mode"><option value="update">تحديث بياناته بالملف</option><option value="skip">تجاهله وإضافة الجديد فقط</option></select></div>' +
       '<div class="note warn" style="margin-bottom:0">الاستيراد لا يحذف أي صنف موجود. الصفوف بدون اسم صنف يتم تجاهلها.</div>' +
@@ -207,6 +207,8 @@
     view.querySelector('#file').addEventListener('change', function (e) {
       var f = e.target.files[0];
       if (!f) return;
+      var fnEl = view.querySelector('#fileName');
+      if (fnEl) fnEl.textContent = 'الملف: ' + f.name;
       parseFile(f, function (err, json) {
         var box = view.querySelector('#impResult');
         if (err) { box.innerHTML = '<div class="note danger">' + UI.esc(err.message) + '</div>'; return; }

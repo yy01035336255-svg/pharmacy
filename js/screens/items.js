@@ -176,7 +176,7 @@
     var cats = Array.from(new Set(DB.items().map(function (i) { return i.category; }).filter(Boolean))).sort();
     view.innerHTML =
       '<div class="page-head"><div class="grow"><h1>الأصناف</h1>' +
-      '<p>' + DB.items().length + ' صنف مسجّل. الباركود وسعر الشراء والبيع وتاريخ الانتهاء والحد الأدنى لكل صنف.</p></div>' +
+      '<p>عدد الأصناف المسجّلة: ' + DB.items().length + '. الباركود وسعر الشراء والبيع وتاريخ الانتهاء والحد الأدنى لكل صنف.</p></div>' +
       '<div class="head-actions"><button class="btn primary" id="addItem">' + UI.icon('plus') + 'إضافة صنف</button>' +
       '<a class="btn" href="#/excel">' + UI.icon('file') + 'استيراد / تصدير</a></div></div>' +
       '<div class="toolbar"><div class="search">' + UI.icon('search') +

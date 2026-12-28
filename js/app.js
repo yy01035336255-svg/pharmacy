@@ -40,7 +40,7 @@
     if (a.total > 0) { b.hidden = false; b.textContent = a.total; }
     else { b.hidden = true; }
     var sub = document.getElementById('brandSub');
-    if (sub) sub.textContent = DB.items().length + ' صنف · ' + DB.sales().length + ' فاتورة';
+    if (sub) sub.textContent = 'الأصناف: ' + DB.items().length + ' · الفواتير: ' + DB.sales().length;
   }
 
   function quick(icon, label, href, note) {
@@ -79,7 +79,7 @@
       '</div>' +
       '<div class="grid k4" style="margin-bottom:16px">' +
       quick('cart', 'كاشير جديد', '#/pos', 'بحث بالباركود والاسم') +
-      quick('box', 'الأصناف', '#/items', DB.items().length + ' صنف مسجّل') +
+      quick('box', 'الأصناف', '#/items', 'عدد الأصناف: ' + DB.items().length) +
       quick('file', 'استيراد إكسل', '#/excel', 'من ملف الصيدلية القديم') +
       quick('camera', 'الكاميرات', '#/cameras', 'كشف الحركة من المتصفح') +
       '</div>' +
