@@ -223,7 +223,7 @@
         var res = importRows(json, mode);
         box.innerHTML = '<div class="note">تمت القراءة: ' + json.length + ' صف — جديد: ' + res.added +
           '، محدَّث: ' + res.updated + '، متجاهَل: ' + res.skipped + '</div>';
-        UI.toast('تم الاستيراد: ' + (res.added + res.updated) + ' صنف');
+        UI.toast('تم استيراد عدد ' + (res.added + res.updated) + ' من الأصناف');
         if (global.App) App.refreshBadges();
       });
     });
